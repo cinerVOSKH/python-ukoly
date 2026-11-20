@@ -9,8 +9,8 @@ radek = odpoved.readlines()           # přečtění bajtů řadku (až do kodu 
 while bool(radek):
     text_radku = radek.decode("utf-8")                 # string
     denni_srazky = float(text_radku)                   # float číslo
-   
-   if denni_srazky >= 0:
+
+    if denni_srazky >= 0:
        celkem_srazky += denni_srazky
        pocet_dni += 1
     radek = odpoved.readlines()   
