@@ -1,42 +1,28 @@
-# Program: Senzor teploty 
-
-def prumerna_teplota(teploty):
+def prumerna_hodnota(s):
     soucet = 0
-    for t in teploty:
-        soucet = soucet + t
-    prumer = soucet / len(teploty)
-    return prumer
-
-def nejnizsi_teplota(teploty):
-    nejmensi = teploty[0]
-    for t in teploty:
-        if t < nejmensi:
-            nejmensi = t
-    return nejmensi
-
-
-def pocet_podprumernych(teploty, prumer):
-    pocet = 0
-    for t in teploty:
-        if t < prumer:
-            pocet = pocet + 1
-    return pocet
-
-# hlavní program
-print("Zadej prosím 7 denních teplot:")
-teploty = []
-
-for i in range(7):
-    zadani = float(input(f"Teplota pro den {i + 1}: "))
-    teploty.append(zadani)
-
-prumer = prumerna_teplota(teploty)
-nejnizsi = nejnizsi_teplota(teploty)
-podprumerne = pocet_podprumernych(teploty, prumer)
+    i = 0
+    pocet_teplot = len(s)  
+    while i < pocet_teplot:  
+        soucet += s[i]
+        i += 1
+        
+    if pocet_teplot == 0:
+        return 0  
+        
+    return soucet / pocet_teplot
 
 
-print("\n--- VÝSLEDKY ---")
-print("Zadané teploty:", teploty)
-print("Průměrná teplota:", round(prumer, 2), "°C")
-print("Nejnižší teplota:", nejnizsi, "°C")
-print("Počet dnů, kdy byla teplota pod průměrem:", podprumerne)
+
+teploty = [2.1, 3.8, 5.4, 6.7, 5.2, 3.9, -5]
+teploty.append(-15)  
+teploty.sort()       
+teploty.reverse()    
+
+print(f"Seřazené teploty: {teploty}")
+print(f"Průměrná teplota: {prumerna_hodnota(teploty)}")
+
+print("-" * 30)
+
+teploty_dalsi_tyden = [1, -2.5, -5.4]
+print(f"Teploty další týden: {teploty_dalsi_tyden}")
+print(f"Průměrná teplota dalšího týdne: {prumerna_hodnota(teploty_dalsi_tyden)}")
